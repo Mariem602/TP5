@@ -16,12 +16,24 @@
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
+
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-
         <activity android:name=".ListActivity" />
         <activity android:name=".AddTaskActivity" />
+        <activity
+            android:name=".TaskDetailActivity"
+            android:exported="false"
+            android:label="@string/title_activity_task_detail"
+            android:theme="@style/Theme.TP1"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".EditTaskActivity"
+            android:exported="false"
+            android:label="@string/title_activity_edit_task_activity.java"
+            android:theme="@style/Theme.TP1"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>
