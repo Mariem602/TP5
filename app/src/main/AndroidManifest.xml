@@ -34,6 +34,18 @@
             android:label="@string/title_activity_edit_task_activity.java"
             android:theme="@style/Theme.TP1"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ConfirmActivity"
+            android:exported="false"
+            android:label="@string/title_activity_confirmactivity"
+            android:theme="@style/Theme.TP1"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".PriorityActivity"
+            android:exported="false"
+            android:label="@string/title_activity_priority"
+            android:theme="@style/Theme.TP1"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>

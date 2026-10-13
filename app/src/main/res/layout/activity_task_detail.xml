@@ -63,12 +63,39 @@
                 android:layout_height="wrap_content"/>
         </LinearLayout>
 
+        <!-- NEW: third horizontal row "Priority: Normal". Java fills it. -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Priority: "
+                android:textStyle="bold"/>
+
+            <TextView
+                android:id="@+id/tvPriority"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+        </LinearLayout>
+
         <CheckBox
             android:id="@+id/cbDone"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:text="Mark as done"/>
+
+        <!-- NEW: opens PriorityActivity (startActivityForResult) -->
+        <Button
+            android:id="@+id/btnPriority"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Change priority"/>
     </LinearLayout>
 
     <!-- NESTED layout #3: horizontal LinearLayout pinned to the BOTTOM

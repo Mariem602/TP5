@@ -4,6 +4,15 @@
     android:layout_height="match_parent"
     android:padding="16dp">
 
+    <!-- NEW: Clear Done, top-left (startActivityForResult -> ConfirmActivity) -->
+    <Button
+        android:id="@+id/btnClearDone"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:layout_alignParentStart="true"
+        android:text="Clear Done"/>
+
     <Button
         android:id="@+id/btnAddTask"
         android:layout_width="wrap_content"

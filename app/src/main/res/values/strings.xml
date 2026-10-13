@@ -2,4 +2,7 @@
     <string name="app_name">TP1</string>
     <string name="title_activity_task_detail">TaskDetailActivity</string>
     <string name="title_activity_edit_task_activity.java">EditTaskActivity.java</string>
+    <string name="title_activity_confirmactivity">Confirmactivity</string>
+    <string name="title_activity_confirm_activity.java">ConfirmActivity.java</string>
+    <string name="title_activity_priority">PriorityActivity</string>
 </resources>
