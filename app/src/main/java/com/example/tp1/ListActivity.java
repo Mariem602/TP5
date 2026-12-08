@@ -13,8 +13,9 @@ import androidx.appcompat.app.AppCompatActivity;
 // Main screen: shows all tasks in a list.
 public class ListActivity extends AppCompatActivity {
 
-    // Identifies WHICH startActivityForResult call an answer belongs to.
-    private static final int REQ_CLEAR_DONE = 1;
+    // Request codes: they identify WHICH startActivityForResult call an answer belongs to.
+    private static final int REQ_QUICK_ADD = 1;
+    private static final int REQ_CLEAR_DONE = 2;
 
     ArrayAdapter<Task> adapter; // bridge between the data (list) and the ListView
     ListView lvTasks;           // the scrolling list on screen
@@ -28,95 +29,75 @@ public class ListActivity extends AppCompatActivity {
         lvTasks = findViewById(R.id.lvTasks);
         tvEmptyState = findViewById(R.id.tvEmptyState);
         Button btnAddTask = findViewById(R.id.btnAddTask);
+        Button btnQuickAdd = findViewById(R.id.btnQuickAdd);
         Button btnClearDone = findViewById(R.id.btnClearDone);
+        Button btnServices = findViewById(R.id.btnServices);
 
-        // The adapter takes each Task in TaskStore.tasks, calls toString() on it,
-        // and puts that text into a ready-made row layout
-        // (android.R.layout.simple_list_item_1 = one line of text).
         adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, TaskStore.tasks);
         lvTasks.setAdapter(adapter);
 
-        // "+ Add Task" button opens the add screen.
-        // No finish() here, so List stays underneath and we come back to it.
         btnAddTask.setOnClickListener(v -> {
             startActivity(new Intent(ListActivity.this, AddTaskActivity.class));
         });
 
-        // "Clear Done": first check there is something to clear, then ask
-        // ConfirmActivity "are you sure?" and wait for the Yes/No answer.
+        btnQuickAdd.setOnClickListener(v -> {
+            startActivityForResult(new Intent(ListActivity.this, AddTaskActivity.class), REQ_QUICK_ADD);
+        });
+
         btnClearDone.setOnClickListener(v -> {
-            int doneCount = countDone();
-            if (doneCount == 0) {
-                Toast.makeText(this,
-                        "No done tasks yet. Open a task and tick \"Mark as done\".",
-                        Toast.LENGTH_LONG).show();
-                return;
-            }
             Intent intent = new Intent(ListActivity.this, ConfirmActivity.class);
-            intent.putExtra("message", "Remove " + doneCount + " completed task(s)?");
+            intent.putExtra("message", "Remove all completed tasks?");
             startActivityForResult(intent, REQ_CLEAR_DONE);
         });
 
-        // Runs when a row is tapped. "position" = index of the tapped row.
-        lvTasks.setOnItemClickListener((parent, view, position, id) -> {
-            Task task = TaskStore.tasks.get(position); // the tapped task
+        // NEW (services): opens the screen that launches the 3 started services.
+        btnServices.setOnClickListener(v -> {
+            startActivity(new Intent(ListActivity.this, ServicesActivity.class));
+        });
 
-            // Pack the data to send into a Bundle (key -> value pairs).
+        lvTasks.setOnItemClickListener((parent, view, position, id) -> {
+            Task task = TaskStore.tasks.get(position);
+
             Bundle bundle = new Bundle();
             bundle.putString("taskName", task.getName());
             bundle.putInt("taskPosition", position);
             bundle.putBoolean("taskDone", task.isDone());
 
-            // Put the Bundle in the Intent and open the detail screen.
             Intent intent = new Intent(ListActivity.this, TaskDetailActivity.class);
             intent.putExtra("taskBundle", bundle);
             startActivity(intent);
         });
 
-        checkEmpty(); // show or hide the "No tasks yet" text at startup
+        checkEmpty();
     }
 
-    // Receives the answer of the startActivityForResult call above.
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
 
-        // "No" or Back gives RESULT_CANCELED -> nothing to do.
         if (resultCode != RESULT_OK) return;
 
-        if (requestCode == REQ_CLEAR_DONE) {
-            int removed = 0;
-            // Loop backwards so removing an item doesn't shift the ones still to check.
+        if (requestCode == REQ_QUICK_ADD && data != null) {
+            Toast.makeText(this, "Added: " + data.getStringExtra("addedName"),
+                    Toast.LENGTH_SHORT).show();
+        } else if (requestCode == REQ_CLEAR_DONE) {
             for (int i = TaskStore.tasks.size() - 1; i >= 0; i--) {
                 if (TaskStore.tasks.get(i).isDone()) {
                     TaskStore.tasks.remove(i);
-                    removed++;
                 }
             }
-            Toast.makeText(this, "Cleared " + removed + " task(s)", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Done tasks cleared", Toast.LENGTH_SHORT).show();
         }
-        // No manual refresh: onResume() runs right after this and redraws the list.
     }
 
-    // onResume runs every time this screen comes back to the front
-    // (for example after adding, editing or deleting a task).
+    // onResume also refreshes the list after RetourReceiver added "Idee : ..." tasks.
     @Override
     protected void onResume() {
         super.onResume();
-        adapter.notifyDataSetChanged(); // tells the list "data changed, redraw"
+        adapter.notifyDataSetChanged();
         checkEmpty();
     }
 
-    // How many tasks are currently marked as done.
-    private int countDone() {
-        int count = 0;
-        for (Task t : TaskStore.tasks) {
-            if (t.isDone()) count++;
-        }
-        return count;
-    }
-
-    // Shows "No tasks yet" only when the list is empty.
     private void checkEmpty() {
         tvEmptyState.setVisibility(TaskStore.tasks.isEmpty() ? View.VISIBLE : View.GONE);
     }

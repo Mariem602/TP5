@@ -4,7 +4,6 @@
     android:layout_height="match_parent"
     android:padding="16dp">
 
-    <!-- NEW: Clear Done, top-left (startActivityForResult -> ConfirmActivity) -->
     <Button
         android:id="@+id/btnClearDone"
         android:layout_width="wrap_content"
@@ -21,6 +20,23 @@
         android:layout_alignParentEnd="true"
         android:text="+ Add Task"/>
 
+    <Button
+        android:id="@+id/btnQuickAdd"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:layout_toStartOf="@id/btnAddTask"
+        android:text="Quick Add"/>
+
+    <!-- NEW: opens ServicesActivity (declared BEFORE the ListView so that
+         layout_above="@id/btnServices" can reference it) -->
+    <Button
+        android:id="@+id/btnServices"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:text="Services"/>
+
     <TextView
         android:id="@+id/tvEmptyState"
         android:layout_width="wrap_content"
@@ -35,6 +51,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_below="@id/btnAddTask"
+        android:layout_above="@id/btnServices"
         android:layout_marginTop="16dp"/>
 
 </RelativeLayout>

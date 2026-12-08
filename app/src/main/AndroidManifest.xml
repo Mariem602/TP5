@@ -2,6 +2,23 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- NEW: permissions (6) -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- NEW: required for SpeechRecognizer on Android 11+ -->
+    <queries>
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
+    </queries>
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -46,6 +63,38 @@
             android:label="@string/title_activity_priority"
             android:theme="@style/Theme.TP1"
             android:windowSoftInputMode="adjustResize" />
+
+        <!-- NEW: ServicesActivity is an ACTIVITY (it was declared as a service by mistake) -->
+        <activity
+            android:name=".ServicesActivity"
+            android:exported="false" />
+
+        <!-- NEW: the 3 started (unbound) services, in package com.example.tp1.services -->
+        <service
+            android:name="SimulationService"
+            android:enabled="true"
+            android:exported="false" />
+        <service
+            android:name="EnregistrementService"
+            android:enabled="true"
+            android:exported="false"
+            android:foregroundServiceType="microphone" />
+        <service
+            android:name="AnalyseService"
+            android:enabled="true"
+            android:exported="false" />
+
+        <!-- NEW: RetourReceiver is a RECEIVER (it was declared as a service by mistake).
+             Its action must be identical to AnalyseService.ACTION_PREFERENCES. -->
+        <receiver
+            android:name="RetourReceiver"
+            android:enabled="true"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.example.tp1.PREFERENCES_ANALYSEES" />
+            </intent-filter>
+        </receiver>
+
     </application>
 
 </manifest>
